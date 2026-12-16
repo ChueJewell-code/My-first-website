@@ -1,1 +1,467 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f5ee">
+  <meta name="description" content="Cook your way through 15 delicious pasta recipes, with ingredients and easy step-by-step instructions.">
+  <title>Twirl — 15 ways to make pasta</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #20352c;
+      --muted: #64736a;
+      --paper: #f7f5ee;
+      --card: #fffefa;
+      --green: #315d45;
+      --green-dark: #234532;
+      --tomato: #cf6247;
+      --line: #e7e5dc;
+      --serif: "Playfair Display", Georgia, serif;
+      --sans: "DM Sans", Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    .topbar {
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: 1240px;
+      padding: 0 34px;
+      margin: auto;
+    }
+    .brand {
+      color: var(--green-dark);
+      text-decoration: none;
+      font-family: var(--serif);
+      font-size: 27px;
+      font-weight: 800;
+      letter-spacing: -1.5px;
+    }
+    .brand span { color: var(--tomato); }
+    .top-link {
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      border-bottom: 1px solid #aeb8ac;
+      padding-bottom: 4px;
+    }
+    .hero {
+      max-width: 1240px;
+      padding: 35px 34px 52px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap: 48px;
+      align-items: center;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--tomato);
+      font-size: 11px;
+      letter-spacing: 1.8px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    .eyebrow::before { content: ""; width: 20px; height: 1px; background: currentColor; }
+    h1 {
+      max-width: 570px;
+      margin: 16px 0 18px;
+      font: 800 clamp(48px, 6vw, 76px)/1.02 var(--serif);
+      letter-spacing: -2.7px;
+    }
+    h1 em { color: var(--green); font-weight: 600; }
+    .hero-copy {
+      max-width: 440px;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.75;
+    }
+    .hero-actions { display: flex; align-items: center; gap: 15px; margin-top: 25px; }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 18px;
+      border-radius: 5px;
+      color: white;
+      background: var(--green);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      transition: background .2s, transform .2s;
+    }
+    .button:hover { background: var(--green-dark); transform: translateY(-2px); }
+    .hero-note { color: var(--muted); font-size: 12px; }
+    .hero-photo-wrap { position: relative; padding: 0 12px 12px 0; }
+    .hero-photo-wrap::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      inset: 14px 0 0 14px;
+      border: 1px solid #c8d0c3;
+      border-radius: 48% 48% 8px 8px;
+    }
+    .hero-photo {
+      width: 100%;
+      height: 392px;
+      display: block;
+      object-fit: cover;
+      border-radius: 48% 48% 8px 8px;
+      background: #e4e6d9;
+    }
+    .photo-caption {
+      position: absolute;
+      bottom: 30px;
+      left: -20px;
+      background: var(--card);
+      padding: 12px 16px;
+      box-shadow: 0 8px 25px #20352c15;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .photo-caption span { color: var(--tomato); padding-right: 5px; }
+    .recipes-section { background: #efeee6; padding: 62px 34px 78px; }
+    .section-inner { max-width: 1172px; margin: auto; }
+    .section-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 24px;
+      margin-bottom: 27px;
+    }
+    h2 { margin: 9px 0 0; font: 700 clamp(32px, 4vw, 43px)/1.12 var(--serif); letter-spacing: -1px; }
+    .section-subtitle { margin: 10px 0 0; color: var(--muted); font-size: 13px; }
+    .search {
+      width: min(250px, 100%);
+      border: 1px solid #d5d9d0;
+      border-radius: 5px;
+      background: var(--card);
+      padding: 11px 13px;
+      font: 13px var(--sans);
+      color: var(--ink);
+      outline: none;
+    }
+    .search:focus { border-color: var(--green); box-shadow: 0 0 0 3px #315d451c; }
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 27px; }
+    .filter {
+      border: 1px solid #d7d9d0;
+      border-radius: 99px;
+      background: transparent;
+      padding: 8px 14px;
+      color: #536258;
+      font: 600 11px var(--sans);
+      cursor: pointer;
+      transition: all .2s;
+    }
+    .filter:hover, .filter.active { color: white; border-color: var(--green); background: var(--green); }
+    .recipe-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .recipe-card {
+      overflow: hidden;
+      border: 1px solid #e8e6de;
+      border-radius: 7px;
+      background: var(--card);
+      transition: transform .2s, box-shadow .2s;
+    }
+    .recipe-card:hover { transform: translateY(-3px); box-shadow: 0 12px 25px #20352c0d; }
+    .recipe-image { width: 100%; height: 205px; display: block; object-fit: cover; background: #e5e3d8; }
+    .card-content { padding: 18px 19px 15px; }
+    .card-meta { display: flex; justify-content: space-between; gap: 10px; align-items: center; }
+    .tag {
+      color: var(--green);
+      background: #edf2eb;
+      border-radius: 99px;
+      padding: 5px 9px;
+      font-size: 9px;
+      line-height: 1;
+      letter-spacing: .7px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    .time { color: var(--muted); font-size: 11px; }
+    h3 { margin: 13px 0 7px; font: 700 21px/1.2 var(--serif); letter-spacing: -.3px; }
+    .description { min-height: 37px; margin: 0 0 16px; color: var(--muted); font-size: 12px; line-height: 1.55; }
+    details { border-top: 1px solid var(--line); }
+    summary {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 13px 0 2px;
+      color: var(--green);
+      cursor: pointer;
+      list-style: none;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "+"; color: var(--tomato); font-size: 20px; font-weight: 400; line-height: 12px; }
+    details[open] summary::after { content: "−"; }
+    .recipe-details { padding-top: 13px; }
+    .recipe-details h4 { margin: 0 0 7px; font-size: 10px; letter-spacing: 1px; text-transform: uppercase; }
+    .recipe-details ul, .recipe-details ol { padding-left: 17px; margin: 0 0 15px; color: #536258; font-size: 11px; line-height: 1.75; }
+    .recipe-details ol { padding-left: 18px; }
+    .empty-state { grid-column: 1 / -1; color: var(--muted); padding: 35px; text-align: center; }
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      max-width: 1172px;
+      margin: 0 auto;
+      padding: 23px 34px;
+      color: var(--muted);
+      font-size: 11px;
+    }
+    .footer strong { color: var(--green); font-family: var(--serif); font-size: 15px; }
+    @media (max-width: 820px) {
+      .hero { gap: 26px; }
+      .hero-photo { height: 330px; }
+      .recipe-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 600px) {
+      .topbar { height: 64px; padding: 0 20px; }
+      .hero { grid-template-columns: 1fr; padding: 32px 22px 40px; }
+      h1 { font-size: 54px; }
+      .hero-photo { height: 300px; }
+      .photo-caption { left: 0; }
+      .recipes-section { padding: 48px 20px 58px; }
+      .section-heading { align-items: start; flex-direction: column; }
+      .search { width: 100%; }
+      .recipe-grid { grid-template-columns: 1fr; gap: 16px; }
+      .recipe-image { height: 220px; }
+      .footer { padding: 20px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Twirl home">twirl<span>.</span></a>
+    <a class="top-link" href="#recipes">Find your next favorite <span aria-hidden="true">↓</span></a>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="page-title">
+      <div>
+        <div class="eyebrow">A little pasta inspiration</div>
+        <h1 id="page-title">One pasta.<br><em>Endless</em> dinners.</h1>
+        <p class="hero-copy">A twirl can take you anywhere. Explore 15 delicious ways to cook pasta, from quick weeknight classics to slow Sunday comfort. Pick a recipe, gather a few ingredients, and get cooking.</p>
+        <div class="hero-actions">
+          <a class="button" href="#recipes">Explore the recipes <span aria-hidden="true">↘</span></a>
+          <span class="hero-note">15 recipes · simple ingredients</span>
+        </div>
+      </div>
+      <div class="hero-photo-wrap">
+        <img class="hero-photo" src="https://images.unsplash.com/photo-1473093295043-cdd812d0e601?auto=format&amp;fit=crop&amp;w=1000&amp;q=85" alt="Fresh pasta with greens, tomatoes and parmesan">
+        <div class="photo-caption"><span>✦</span> Made for the love of pasta</div>
+      </div>
+    </section>
+
+    <section class="recipes-section" id="recipes" aria-labelledby="recipes-title">
+      <div class="section-inner">
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow">The recipe collection</div>
+            <h2 id="recipes-title">Find your kind of pasta</h2>
+            <p class="section-subtitle">Every recipe serves 2. Tap a card to see what you'll need and how to make it.</p>
+          </div>
+          <label>
+            <span class="visually-hidden" style="position:absolute;clip:rect(0,0,0,0)">Search recipes</span>
+            <input class="search" id="search" type="search" placeholder="Search recipes or ingredients…" autocomplete="off">
+          </label>
+        </div>
+        <div class="filters" role="group" aria-label="Filter recipes">
+          <button class="filter active" type="button" data-filter="All">All 15</button>
+          <button class="filter" type="button" data-filter="Quick">Quick</button>
+          <button class="filter" type="button" data-filter="Vegetarian">Vegetarian</button>
+          <button class="filter" type="button" data-filter="Seafood">Seafood</button>
+          <button class="filter" type="button" data-filter="Comfort food">Comfort food</button>
+        </div>
+        <div class="recipe-grid" id="recipe-grid" aria-live="polite"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <strong>twirl<span style="color:var(--tomato)">.</span></strong>
+    <span>Good food, no fuss. Buon appetito!</span>
+  </footer>
+
+  <script>
+    const recipes = [
+      {
+        name: "Aglio e Olio", tag: "Quick", time: "15 min", pasta: "Spaghetti",
+        description: "Garlicky, glossy, and proof that a few pantry staples go a long way.",
+        image: "photo-1551183053-bf91a1d81141",
+        ingredients: ["200 g spaghetti", "4 tbsp extra-virgin olive oil", "4 garlic cloves, thinly sliced", "½ tsp chilli flakes", "2 tbsp chopped parsley", "½ lemon, zest and juice", "Salt"],
+        steps: ["Boil the spaghetti in well-salted water until just al dente. Save 1 cup of pasta water before draining.", "Warm the oil in a pan over low heat. Add garlic and chilli; cook gently until fragrant and barely golden.", "Add spaghetti and a splash of pasta water. Toss until glossy, then finish with parsley, lemon, and salt."]
+      },
+      {
+        name: "Tomato & Basil", tag: "Vegetarian", time: "25 min", pasta: "Penne",
+        description: "A bright, everyday tomato sauce finished with fresh basil and parmesan.",
+        image: "photo-1556761223-4c4282c73f77",
+        ingredients: ["200 g penne", "1 tbsp olive oil", "2 garlic cloves, minced", "1 can (400 g) crushed tomatoes", "½ tsp sugar", "A handful of fresh basil", "30 g grated parmesan", "Salt and black pepper"],
+        steps: ["Cook penne in salted boiling water until al dente; reserve a mug of pasta water.", "Warm oil in a saucepan. Add garlic for 30 seconds, then stir in tomatoes, sugar, salt, and pepper. Simmer 15 minutes.", "Toss drained pasta with sauce and a splash of pasta water. Tear in basil and serve with parmesan."]
+      },
+      {
+        name: "Creamy Carbonara", tag: "Quick", time: "20 min", pasta: "Spaghetti",
+        description: "Silky egg, pecorino, and pepper make the sauce—no cream needed.",
+        image: "photo-1621996346565-e3dbc646d9a9",
+        ingredients: ["200 g spaghetti", "100 g pancetta or bacon, diced", "2 large eggs", "50 g finely grated pecorino or parmesan", "1 tsp freshly cracked black pepper", "Salt"],
+        steps: ["Boil spaghetti in salted water until al dente. Whisk eggs, cheese, and plenty of pepper in a bowl.", "Meanwhile, crisp pancetta in a pan over medium heat. Turn off the heat.", "Add drained spaghetti and a splash of pasta water to the pan. Toss, then stir in the egg mixture off the heat until creamy. Loosen with more water if needed."]
+      },
+      {
+        name: "Pesto Genovese", tag: "Vegetarian", time: "15 min", pasta: "Fusilli",
+        description: "Basil, pine nuts, and parmesan blended into a fresh, fragrant sauce.",
+        image: "photo-1473093295043-cdd812d0e601",
+        ingredients: ["200 g fusilli", "2 packed cups fresh basil", "30 g pine nuts, toasted", "1 small garlic clove", "40 g parmesan, grated", "5 tbsp olive oil", "1 tsp lemon juice", "Salt"],
+        steps: ["Cook fusilli in salted boiling water until al dente; save ½ cup pasta water.", "Pulse basil, pine nuts, garlic, parmesan, olive oil, and lemon in a blender until just combined. Season to taste.", "Toss pasta with pesto and a little pasta water until coated. Finish with extra parmesan."]
+      },
+      {
+        name: "Cacio e Pepe", tag: "Quick", time: "15 min", pasta: "Bucatini",
+        description: "A Roman classic: peppery, cheesy, and surprisingly simple.",
+        image: "photo-1608897013039-887f21d8c804",
+        ingredients: ["200 g bucatini or spaghetti", "75 g finely grated pecorino romano", "2 tsp whole black peppercorns, freshly crushed", "Salt"],
+        steps: ["Cook pasta in less water than usual, salted lightly, until al dente. Save at least 1 cup starchy water.", "Toast crushed pepper in a dry pan for 1 minute. Add a ladle of pasta water and swirl.", "Add drained pasta and toss. Take off the heat; add pecorino gradually with splashes of pasta water, tossing until smooth and creamy."]
+      },
+      {
+        name: "Mushroom Alfredo", tag: "Vegetarian", time: "30 min", pasta: "Fettuccine",
+        description: "Golden mushrooms meet a buttery parmesan cream sauce.",
+        image: "photo-1563379091339-03246963d51a",
+        ingredients: ["200 g fettuccine", "200 g cremini mushrooms, sliced", "2 tbsp butter", "1 garlic clove, minced", "150 ml heavy cream", "50 g parmesan, grated", "1 tbsp chopped parsley", "Salt and pepper"],
+        steps: ["Cook fettuccine in salted water until al dente. Reserve ½ cup pasta water.", "Melt butter in a wide pan. Cook mushrooms until browned, about 6 minutes; add garlic for 30 seconds.", "Pour in cream and simmer 2 minutes. Stir in parmesan, pasta, and a splash of pasta water. Season and top with parsley."]
+      },
+      {
+        name: "Baked Ziti", tag: "Comfort food", time: "45 min", pasta: "Ziti",
+        description: "Bubbly baked pasta layered with tomato, ricotta, and mozzarella.",
+        image: "photo-1579684947550-22e8d64f96a1",
+        ingredients: ["200 g ziti or rigatoni", "300 ml tomato pasta sauce", "150 g ricotta", "125 g mozzarella, torn", "30 g parmesan", "1 tsp dried oregano", "Olive oil"],
+        steps: ["Heat oven to 200°C (400°F). Boil pasta for 2 minutes less than the packet says; drain.", "Mix pasta with tomato sauce and oregano. Spoon half into a small baking dish, dot with ricotta, and add half the mozzarella.", "Add remaining pasta and cheese. Bake 20 minutes until bubbling and golden. Rest 5 minutes before serving."]
+      },
+      {
+        name: "Lemon Shrimp Linguine", tag: "Seafood", time: "25 min", pasta: "Linguine",
+        description: "Juicy shrimp, lemon, and parsley make a light seaside supper.",
+        image: "photo-1565299624946-b28f40a0ae38",
+        ingredients: ["200 g linguine", "200 g peeled shrimp", "2 tbsp olive oil", "2 garlic cloves, sliced", "½ tsp chilli flakes", "1 lemon, zest and juice", "2 tbsp chopped parsley", "Salt and pepper"],
+        steps: ["Cook linguine in salted water until al dente; reserve ½ cup cooking water.", "Heat oil in a pan. Cook shrimp with garlic and chilli for 2 minutes per side, until pink and opaque.", "Add linguine, lemon zest and juice, parsley, and a splash of pasta water. Toss together and season."]
+      },
+      {
+        name: "Puttanesca", tag: "Quick", time: "25 min", pasta: "Spaghetti",
+        description: "A punchy pantry sauce of olives, capers, garlic, and tomato.",
+        image: "photo-1551183053-bf91a1d81141",
+        ingredients: ["200 g spaghetti", "2 tbsp olive oil", "2 garlic cloves, sliced", "4 anchovy fillets (optional)", "½ tsp chilli flakes", "1 can (400 g) chopped tomatoes", "50 g pitted olives, halved", "1 tbsp capers, rinsed", "Fresh parsley"],
+        steps: ["Cook spaghetti in salted water until al dente; reserve some pasta water.", "Warm oil in a pan. Stir in garlic, anchovies, and chilli until fragrant; mash the anchovies into the oil.", "Add tomatoes, olives, and capers. Simmer 12 minutes, then toss with spaghetti and parsley."]
+      },
+      {
+        name: "Pasta alla Vodka", tag: "Comfort food", time: "30 min", pasta: "Rigatoni",
+        description: "Tomato, a splash of vodka, and cream create a velvety pink sauce.",
+        image: "photo-1621996346565-e3dbc646d9a9",
+        ingredients: ["200 g rigatoni", "1 tbsp olive oil", "½ small onion, finely diced", "2 tbsp tomato paste", "60 ml vodka", "150 ml heavy cream", "30 g parmesan, grated", "½ tsp chilli flakes", "Salt"],
+        steps: ["Boil rigatoni in salted water until al dente. Save ½ cup pasta water.", "Soften onion in oil for 4 minutes. Add tomato paste and chilli; cook until brick red. Carefully stir in vodka and simmer until reduced by half.", "Stir in cream and parmesan. Add pasta and a splash of pasta water; toss until coated."]
+      },
+      {
+        name: "Stovetop Mac & Cheese", tag: "Comfort food", time: "20 min", pasta: "Elbows",
+        description: "The ultimate cozy bowl, with a smooth cheddar sauce from scratch.",
+        image: "photo-1547592180-85f173990554",
+        ingredients: ["200 g elbow macaroni", "2 tbsp butter", "2 tbsp plain flour", "300 ml milk", "150 g sharp cheddar, grated", "½ tsp mustard powder", "Salt and pepper"],
+        steps: ["Cook macaroni in salted water until just tender; drain.", "Melt butter in the pot. Whisk in flour and cook 1 minute. Slowly whisk in milk until smooth and thickened, about 3 minutes.", "Take off the heat and stir in cheddar and mustard powder until melted. Add macaroni, season, and serve."]
+      },
+      {
+        name: "Spinach & Ricotta Lasagna", tag: "Vegetarian", time: "60 min", pasta: "Lasagna sheets",
+        description: "Tender pasta sheets layered with greens, ricotta, and tomato sauce.",
+        image: "photo-1579684947550-22e8d64f96a1",
+        ingredients: ["6 no-boil lasagna sheets", "250 g ricotta", "150 g baby spinach", "400 ml tomato sauce", "150 g mozzarella, grated", "30 g parmesan, grated", "1 egg", "Pinch of nutmeg"],
+        steps: ["Heat oven to 190°C (375°F). Wilt spinach in a pan, cool slightly, then squeeze out excess water.", "Mix spinach, ricotta, egg, nutmeg, and half the parmesan. Spread a little tomato sauce in a small baking dish.", "Layer sheets, ricotta mixture, and sauce twice. Top with remaining sauce, mozzarella, and parmesan. Cover and bake 30 minutes; uncover for 10 minutes."]
+      },
+      {
+        name: "Pasta Primavera", tag: "Vegetarian", time: "25 min", pasta: "Farfalle",
+        description: "Colorful seasonal vegetables tossed with pasta and a little lemon.",
+        image: "photo-1473093295043-cdd812d0e601",
+        ingredients: ["200 g farfalle", "1 tbsp olive oil", "1 small zucchini, diced", "1 red bell pepper, diced", "100 g cherry tomatoes, halved", "100 g peas", "½ lemon, zest and juice", "30 g parmesan", "Fresh basil"],
+        steps: ["Cook farfalle in salted water until al dente. Add peas for the last 2 minutes; reserve some pasta water.", "While pasta cooks, sauté zucchini and pepper in olive oil for 5 minutes. Add tomatoes and cook until softened.", "Toss vegetables with drained pasta, peas, lemon zest and juice, parmesan, and basil. Add pasta water to loosen."]
+      },
+      {
+        name: "Sausage Ragu", tag: "Comfort food", time: "40 min", pasta: "Pappardelle",
+        description: "Rich, savory sausage tomato sauce clings to wide ribbons of pasta.",
+        image: "photo-1556761223-4c4282c73f77",
+        ingredients: ["200 g pappardelle", "200 g Italian sausage, casings removed", "1 tbsp olive oil", "½ onion, finely diced", "1 carrot, finely diced", "1 can (400 g) crushed tomatoes", "½ tsp dried oregano", "30 g parmesan"],
+        steps: ["Heat oil in a saucepan. Brown sausage, breaking it up, for 5 minutes. Add onion and carrot; cook until soft.", "Stir in tomatoes and oregano. Simmer gently for 25 minutes, stirring now and then.", "Cook pappardelle until al dente. Toss with ragu and a splash of pasta water. Serve with parmesan."]
+      },
+      {
+        name: "Cold Sesame Noodles", tag: "Quick", time: "20 min", pasta: "Spaghetti",
+        description: "Chilled noodles with creamy sesame, soy, and a bright ginger kick.",
+        image: "photo-1555126634-323283e090fa",
+        ingredients: ["200 g spaghetti or wheat noodles", "2 tbsp tahini or smooth peanut butter", "1½ tbsp soy sauce", "1 tbsp rice vinegar", "1 tsp honey", "1 tsp grated fresh ginger", "1 tsp sesame oil", "1 small cucumber, julienned", "1 spring onion, sliced"],
+        steps: ["Cook noodles according to the packet. Drain and rinse under cold water until chilled.", "Whisk tahini, soy sauce, rice vinegar, honey, ginger, sesame oil, and 2 tablespoons warm water until smooth.", "Toss noodles with sauce. Top with cucumber and spring onion; serve cold or at room temperature."]
+      }
+    ];
+
+    const grid = document.getElementById("recipe-grid");
+    const search = document.getElementById("search");
+    let activeFilter = "All";
+
+    function renderRecipes() {
+      const query = search.value.trim().toLowerCase();
+      const filtered = recipes.filter((recipe) => {
+        const matchesFilter = activeFilter === "All"
+          || recipe.tag === activeFilter
+          || (activeFilter === "Quick" && parseInt(recipe.time, 10) <= 20);
+        const matchesSearch = `${recipe.name} ${recipe.description} ${recipe.pasta} ${recipe.ingredients.join(" ")}`.toLowerCase().includes(query);
+        return matchesFilter && matchesSearch;
+      });
+
+      if (!filtered.length) {
+        grid.innerHTML = '<p class="empty-state">No recipes found. Try another ingredient or category.</p>';
+        return;
+      }
+
+      grid.innerHTML = filtered.map((recipe) => `
+        <article class="recipe-card">
+          <img class="recipe-image" src="https://images.unsplash.com/${recipe.image}?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="${recipe.name}, a ${recipe.pasta} pasta dish" loading="lazy">
+          <div class="card-content">
+            <div class="card-meta"><span class="tag">${recipe.tag}</span><span class="time">${recipe.time} · ${recipe.pasta}</span></div>
+            <h3>${recipe.name}</h3>
+            <p class="description">${recipe.description}</p>
+            <details>
+              <summary>Ingredients &amp; method</summary>
+              <div class="recipe-details">
+                <h4>What you'll need</h4>
+                <ul>${recipe.ingredients.map((item) => `<li>${item}</li>`).join("")}</ul>
+                <h4>How to make it</h4>
+                <ol>${recipe.steps.map((step) => `<li>${step}</li>`).join("")}</ol>
+              </div>
+            </details>
+          </div>
+        </article>`).join("");
+    }
+
+    document.querySelectorAll(".filter").forEach((button) => {
+      button.addEventListener("click", () => {
+        document.querySelector(".filter.active").classList.remove("active");
+        button.classList.add("active");
+        activeFilter = button.dataset.filter;
+        renderRecipes();
+      });
+    });
+    search.addEventListener("input", renderRecipes);
+    renderRecipes();
+  </script>
+</body>
+</html>
 
